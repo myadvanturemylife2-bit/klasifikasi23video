@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Klasifikasi Ciri Reaksi Kimia</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:40px;
+background:#f4f6f7;
+}
+
+h2{
+color:#2c3e50;
+}
+
+table{
+border-collapse: collapse;
+width:100%;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#d6eeee;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+font-size:16px;
+background:#2c7be5;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.benar{
+color:green;
+font-weight:bold;
+}
+
+.salah{
+color:red;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Klasifikasi Peristiwa</h2>
+
+<p>
+Amati peristiwa dari video yang telah ditampilkan.  
+Kemudian <b>klasifikasikan apakah peristiwa tersebut termasuk ciri reaksi kimia atau bukan</b>.
+</p>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Peristiwa yang Diamati</th>
+<th>Ciri Reaksi Kimia</th>
+<th>Bukan Ciri Reaksi Kimia</th>
+<th>Hasil</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Paku berubah warna menjadi cokelat kemerahan</td>
+<td><input type="radio" name="q1" value="kimia"></td>
+<td><input type="radio" name="q1" value="bukan"></td>
+<td id="r1"></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Terbentuk karat pada permukaan paku</td>
+<td><input type="radio" name="q2" value="kimia"></td>
+<td><input type="radio" name="q2" value="bukan"></td>
+<td id="r2"></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Kertas berubah warna menjadi hitam saat dibakar</td>
+<td><input type="radio" name="q3" value="kimia"></td>
+<td><input type="radio" name="q3" value="bukan"></td>
+<td id="r3"></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Muncul api yang menghasilkan panas dan cahaya</td>
+<td><input type="radio" name="q4" value="kimia"></td>
+<td><input type="radio" name="q4" value="bukan"></td>
+<td id="r4"></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Terbentuk asap selama pembakaran kertas</td>
+<td><input type="radio" name="q5" value="kimia"></td>
+<td><input type="radio" name="q5" value="bukan"></td>
+<td id="r5"></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Kertas berubah menjadi abu</td>
+<td><input type="radio" name="q6" value="kimia"></td>
+<td><input type="radio" name="q6" value="bukan"></td>
+<td id="r6"></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Es berubah dari padat menjadi cair</td>
+<td><input type="radio" name="q7" value="kimia"></td>
+<td><input type="radio" name="q7" value="bukan"></td>
+<td id="r7"></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Bentuk es berubah setelah mencair</td>
+<td><input type="radio" name="q8" value="kimia"></td>
+<td><input type="radio" name="q8" value="bukan"></td>
+<td id="r8"></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Tidak terbentuk zat baru saat es mencair</td>
+<td><input type="radio" name="q9" value="kimia"></td>
+<td><input type="radio" name="q9" value="bukan"></td>
+<td id="r9"></td>
+</tr>
+
+</table>
+
+<button onclick="cekJawaban()">Periksa Jawaban</button>
+
+<script>
+
+function cekJawaban(){
+
+let kunci={
+q1:"kimia",
+q2:"kimia",
+q3:"kimia",
+q4:"kimia",
+q5:"kimia",
+q6:"kimia",
+q7:"bukan",
+q8:"bukan",
+q9:"bukan"
+}
+
+for(let i=1;i<=9;i++){
+
+let jawaban=document.querySelector('input[name="q'+i+'"]:checked')
+
+let hasil=document.getElementById("r"+i)
+
+if(!jawaban){
+hasil.innerHTML=""
+continue
+}
+
+if(jawaban.value===kunci["q"+i]){
+hasil.innerHTML="Benar"
+hasil.className="benar"
+}else{
+hasil.innerHTML="Salah"
+hasil.className="salah"
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
